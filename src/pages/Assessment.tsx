@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useLang } from '../i18n'
 
-import { useSearchParams } from 'react-router-dom'
+
 
 type Question = {
   id: number; skill_hi: string; skill_en: string
@@ -84,7 +84,7 @@ export default function Assessment() {
           {results.map((r) => (
             <li key={r.skill} className="flex justify-between gap-4 py-3">
               <span className="font-semibold">{t(r.skill_hi, r.skill_en)}</span>
-              <span>{r.score === r.total ? t('सही जवाब', 'Answered correctly') : t('सीखना बाकी', 'Needs learning')}</span>
+              <span className="whitespace-nowrap">{r.score} / {r.total} · {r.score === r.total ? t('सही जवाब', 'Answered correctly') : t('सीखना बाकी', 'Needs learning')}</span>
             </li>
           ))}
         </ul>
