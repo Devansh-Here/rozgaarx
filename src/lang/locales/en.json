@@ -1,0 +1,25 @@
+{
+  "ob": {
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Get started",
+    "welcome": "Welcome to RozgaarX",
+    "s1t": "Know your skills",
+    "s1d": "Answer short, practical questions and see what you can already do.",
+    "s2t": "Find the right career",
+    "s2d": "Discover solar, EV, electrical and waste-management roles that fit you.",
+    "s3t": "Learn and build your Skill Passport",
+    "s3d": "See your skill gaps, follow a simple roadmap and keep proof of your skills.",
+    "s4t": "Safe jobs, always free",
+    "s4d": "No fees for job seekers. Employers are reviewed before they post jobs.",
+    "langTitle": "Choose your language",
+    "langSub": "You can change this anytime.",
+    "continue": "Continue",
+    "modeTitle": "How would you like to begin?",
+    "modeSelf": "I will do it myself",
+    "modeSelfD": "Create your profile and take the assessment on your own.",
+    "modeHelp": "I need help registering",
+    "modeHelpD": "A trusted centre or operator helps you, with your consent.",
+    "soon": "Coming soon"
+  }
+}

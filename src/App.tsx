@@ -3,13 +3,19 @@ import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { LangProvider, useLang } from './i18n'
 import { supabase } from './lib/supabase'
+import { isOnboarded } from './lib/onboarding'
+import LanguageSwitcher from './components/LanguageSwitcher'
+import Welcome from './pages/onboarding/Welcome'
+import LanguageSelect from './pages/onboarding/LanguageSelect'
+import ModeSelect from './pages/onboarding/ModeSelect'
 import Home from './pages/Home'
 import Auth from './pages/Auth'
 import Profile from './pages/Profile'
 import Assessment from './pages/Assessment'
+import Careers from './pages/Careers'
 
 function Shell() {
-  const { lang, toggle, t } = useLang()
+  const { t } = useLang()
   const [session, setSession] = useState<Session | null | undefined>(undefined)
 
   useEffect(() => {
@@ -30,24 +36,24 @@ function Shell() {
             <>
               <Link to="/profile" className="underline">{t('प्रोफ़ाइल', 'Profile')}</Link>
               <Link to="/assessment" className="underline">{t('टेस्ट', 'Test')}</Link>
+              <Link to="/careers" className="underline">{t('करियर', 'Careers')}</Link>
               <button onClick={() => supabase.auth.signOut()} className="min-h-11 underline">
                 {t('लॉगआउट', 'Log out')}
               </button>
             </>
           )}
-          <button onClick={toggle} className="min-h-11 rounded-md border border-white/40 px-4">
-            {lang === 'hi' ? 'English' : 'हिंदी'}
-          </button>
+          <LanguageSwitcher />
         </div>
       </header>
       <main className="mx-auto max-w-xl px-4 py-6">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={isOnboarded() ? <Home /> : <Navigate to="/welcome" replace />} />
           <Route path="/login" element={
             session === undefined ? loading : session ? <Navigate to="/profile" replace /> : <Auth />
           } />
           <Route path="/profile" element={guard(<Profile key={session?.user.id} />)} />
           <Route path="/assessment" element={guard(<Assessment key={session?.user.id} />)} />
+          <Route path="/careers" element={guard(<Careers key={session?.user.id} />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
@@ -59,7 +65,12 @@ export default function App() {
   return (
     <LangProvider>
       <BrowserRouter>
-        <Shell />
+        <Routes>
+          <Route path="/welcome" element={<Welcome />} />
+          <Route path="/language" element={<LanguageSelect />} />
+          <Route path="/mode" element={<ModeSelect />} />
+          <Route path="*" element={<Shell />} />
+        </Routes>
       </BrowserRouter>
     </LangProvider>
   )

@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #14213d;
-  --color-leaf: #047857;
-  --color-paper: #f7f8f5;
-  --color-sun: #f2b134;
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gujarati",
+    "Noto Sans Gurmukhi", "Noto Sans Bengali", "Noto Sans Tamil",
+    "Noto Sans Telugu", system-ui, sans-serif;
+  --color-brand-50: #effaf3;
+  --color-brand-100: #d7f3e1;
+  --color-brand-500: #1f9d55;
+  --color-brand-600: #17804a;
+  --color-brand-700: #136a3e;
+  --color-saffron-100: #ffedd5;
+  --color-saffron-500: #f97316;
+  --color-ink: #1c2420;
+  --color-paper: #fbf8f2;
+  --radius-card: 1.5rem;
+  --shadow-card: 0 8px 30px -12px rgb(19 106 62 / 0.25);
 }
 
-body {
-  @apply bg-paper text-ink antialiased;
-  font-family: system-ui, "Noto Sans Devanagari", sans-serif;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-sun);
-  outline-offset: 2px;
-}
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
