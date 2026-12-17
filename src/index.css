@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14213d;
+  --color-leaf: #047857;
+  --color-paper: #f7f8f5;
+  --color-sun: #f2b134;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+  font-family: system-ui, "Noto Sans Devanagari", sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
