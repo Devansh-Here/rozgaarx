@@ -14,6 +14,7 @@ import Profile from './pages/Profile'
 import Assessment from './pages/Assessment'
 import Careers from './pages/Careers'
 import Jobs from './pages/Jobs'
+import Admin from './pages/Admin'
 import RoleDetail from './pages/RoleDetail'
 
 function Shell() {
@@ -38,6 +39,7 @@ function Shell() {
             <>
               <Link to="/profile" className="underline">{t('प्रोफ़ाइल', 'Profile')}</Link>
               <Link to="/assessment" className="underline">{t('टेस्ट', 'Test')}</Link>
+              
               <Link to="/careers" className="underline">{t('करियर', 'Careers')}</Link>
               <button onClick={() => supabase.auth.signOut()} className="min-h-11 underline">
                 {t('लॉगआउट', 'Log out')}
@@ -58,6 +60,7 @@ function Shell() {
           <Route path="/careers" element={guard(<Careers key={session?.user.id} />)} />
           <Route path="/careers/:role" element={guard(<RoleDetail key={session?.user.id} />)} />
           <Route path="/jobs" element={guard(<Jobs key={session?.user.id} />)} />
+          <Route path="/admin" element={guard(<Admin key={session?.user.id} />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

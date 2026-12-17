@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Check, X } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useLang } from '../i18n'
+import ReportListing from '../components/ReportListing'
 import { loadGapData } from '../lib/skillGap'
 import { matchVacancies, type Match, type Profile, type Vacancy } from '../lib/matching'
 
@@ -55,10 +56,12 @@ function Card({ m }: { m: Match }) {
              'This is safety-critical work. An online test is not a substitute for practical training.')}
         </p>
       )}
-
-      <Link to={`/careers/${v.role}`} className="inline-flex min-h-12 items-center underline">
-        {t('स्किल गैप देखें', 'See skill gap')}
-      </Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <ReportListing vacancyId={v.id} />
+        <Link to={`/careers/${v.role}`} className="inline-flex min-h-12 items-center underline">
+          {t('स्किल गैप देखें', 'See skill gap')}
+        </Link>
+      </div>
     </li>
   )
 }
