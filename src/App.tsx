@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { LangProvider, useLang } from './i18n'
 import { supabase } from './lib/supabase'
@@ -16,6 +16,12 @@ import Careers from './pages/Careers'
 import Jobs from './pages/Jobs'
 import Admin from './pages/Admin'
 import RoleDetail from './pages/RoleDetail'
+import { Briefcase, ClipboardCheck, Compass, LogOut, UserRound } from 'lucide-react'
+
+const navCls = ({ isActive }: { isActive: boolean }) =>
+  `inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition ${
+    isActive ? 'bg-white text-brand-700' : 'text-white hover:bg-white/15'
+  }`
 
 function Shell() {
   const { t } = useLang()
@@ -32,22 +38,23 @@ function Shell() {
 
   return (
     <>
-      <header className="bg-ink text-white">
-        <div className="mx-auto flex max-w-xl flex-wrap items-center gap-3 px-4 py-3">
-          <Link to="/" className="mr-auto text-xl font-bold">RozgaarX</Link>
-          {session && (
-            <>
-              <Link to="/profile" className="underline">{t('प्रोफ़ाइल', 'Profile')}</Link>
-              <Link to="/assessment" className="underline">{t('टेस्ट', 'Test')}</Link>
-              
-              <Link to="/careers" className="underline">{t('करियर', 'Careers')}</Link>
-              <button onClick={() => supabase.auth.signOut()} className="min-h-11 underline">
-                {t('लॉगआउट', 'Log out')}
-              </button>
-            </>
-          )}
+      <header className="bg-linear-to-r from-brand-700 to-brand-600 text-white shadow-md">
+        <div className="mx-auto flex max-w-xl items-center gap-2 px-4 py-3">
+          <Link to="/" className="mr-auto text-xl font-bold tracking-tight">RozgaarX</Link>
           <LanguageSwitcher />
         </div>
+        {session && (
+          <nav className="mx-auto flex max-w-xl flex-wrap gap-2 px-4 pb-3">
+            <NavLink to="/profile" className={navCls}><UserRound size={18} aria-hidden />{t('प्रोफ़ाइल', 'Profile')}</NavLink>
+            <NavLink to="/assessment" className={navCls}><ClipboardCheck size={18} aria-hidden />{t('टेस्ट', 'Test')}</NavLink>
+            <NavLink to="/careers" className={navCls}><Compass size={18} aria-hidden />{t('करियर', 'Careers')}</NavLink>
+            <NavLink to="/jobs" className={navCls}><Briefcase size={18} aria-hidden />{t('नौकरियाँ', 'Jobs')}</NavLink>
+            <button onClick={() => supabase.auth.signOut()}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-white hover:bg-white/15">
+              <LogOut size={18} aria-hidden />{t('लॉगआउट', 'Log out')}
+            </button>
+          </nav>
+        )}
       </header>
       <main className="mx-auto max-w-xl px-4 py-6">
         <Routes>

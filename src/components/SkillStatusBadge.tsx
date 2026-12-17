@@ -4,9 +4,9 @@ import type { Status } from '../lib/skillGap'
 
 const BADGE = {
   demonstrated: { icon: CheckCircle2, cls: 'bg-brand-100 text-brand-700', hi: 'दिखाया', en: 'Demonstrated' },
-  developing: { icon: CircleDashed, cls: 'bg-saffron-100 text-saffron-500', hi: 'सीख रहे हैं', en: 'Developing' },
-  missing: { icon: XCircle, cls: 'bg-red-100 text-red-700', hi: 'कमी है', en: 'Missing' },
-  not_assessed: { icon: CircleHelp, cls: 'bg-ink/10 text-ink/70', hi: 'अभी जांचा नहीं', en: 'Not yet assessed' },
+  developing: { icon: CircleDashed, cls: 'bg-warn-100 text-warn-700', hi: 'सीख रहे हैं', en: 'Developing' },
+  missing: { icon: XCircle, cls: 'bg-danger-100 text-danger-700', hi: 'कमी है', en: 'Missing' },
+  not_assessed: { icon: CircleHelp, cls: 'bg-info-100 text-info-700', hi: 'अभी जांचा नहीं', en: 'Not yet assessed' },
 } satisfies Record<Status, { icon: typeof CheckCircle2; cls: string; hi: string; en: string }>
 
 export default function SkillStatusBadge({ status }: { status: Status }) {

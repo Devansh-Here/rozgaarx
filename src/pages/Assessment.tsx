@@ -108,11 +108,16 @@ export default function Assessment() {
   return (
     <div className="space-y-4">
       <p>{t('सवाल', 'Question')} {index + 1} / {questions.length}</p>
+            <div className="h-2 overflow-hidden rounded-full bg-ink/10" role="progressbar"
+        aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={index + 1}>
+        <div className="h-full rounded-full bg-brand-500 transition-all duration-500"
+          style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
+      </div>
       <h1 className="text-xl font-bold">{t(q.prompt_hi, q.prompt_en)}</h1>
       {q.options.map(([hi, en], i) => (
         <button key={i} aria-pressed={answers[q.id] === i}
           onClick={() => setAnswers({ ...answers, [q.id]: i })}
-          className={`${big} ${answers[q.id] === i ? 'border-4 border-leaf font-semibold' : ''}`}>
+          className={`${big} ${answers[q.id] === i ? 'border-leaf bg-brand-50 font-semibold ring-2 ring-leaf' : ''}`}>
           {t(hi, en)}
         </button>
       ))}

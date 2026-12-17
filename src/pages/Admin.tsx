@@ -88,7 +88,7 @@ export default function Admin() {
         {sorted.map((v) => {
           const rep = reports.filter((r) => r.vacancy_id === v.id)
           return (
-            <li key={v.id} className="space-y-3 rounded-[--radius-card] border border-ink/15 bg-white p-4 shadow-[--shadow-card]">
+            <li key={v.id} className="space-y-3 rounded-card border border-ink/15 bg-white p-4 shadow-card">
               <div>
                 <h2 className="text-lg font-bold">{t(v.title_hi, v.title_en)}</h2>
                 <p className="text-sm">{v.employers?.name} · {t(v.district_hi, v.district)}</p>

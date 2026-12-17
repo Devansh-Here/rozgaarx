@@ -13,7 +13,7 @@ function Card({ m }: { m: Match }) {
   const { t } = useLang()
   const v = m.vacancy
   return (
-    <li className="space-y-3 rounded-[--radius-card] border border-ink/15 bg-white p-4 shadow-[--shadow-card]">
+    <li className="space-y-3 rounded-card border border-ink/15 bg-white p-4 shadow-card">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-lg font-bold">{t(v.title_hi, v.title_en)}</h3>
@@ -21,13 +21,13 @@ function Card({ m }: { m: Match }) {
           <p className="text-sm">{v.pay_range}</p>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold">{m.score}%</p>
+          <p className={`rounded-full px-3 py-1 text-2xl font-bold ${m.score >= 70 ? 'bg-brand-100 text-brand-700' : m.score >= 40 ? 'bg-warn-100 text-warn-700' : 'bg-info-100 text-info-700'}`}>{m.score}%</p>
           <p className="text-xs">{t('मैच', 'match')}</p>
         </div>
       </div>
 
       {v.is_sample && (
-        <span className="inline-block rounded-full bg-saffron-100 px-3 py-1 text-sm font-semibold">
+        <span className="inline-block rounded-full bg-info-100 text-info-700 px-3 py-1 text-sm font-semibold">
           {t('सैंपल नौकरी (असली नहीं)', 'Sample vacancy (not real)')}
         </span>
       )}
@@ -41,7 +41,7 @@ function Card({ m }: { m: Match }) {
       <ul className="space-y-1">
         {m.criteria.map((c) => (
           <li key={c.key} className="flex items-start gap-2 text-sm">
-            {c.matched ? <Check size={18} aria-hidden /> : <X size={18} aria-hidden />}
+            {c.matched ? <Check size={18} className="text-brand-600" aria-hidden /> : <X size={18} className="text-danger-700" aria-hidden />}
             <span>{t(c.note.hi, c.note.en)}</span>
           </li>
         ))}

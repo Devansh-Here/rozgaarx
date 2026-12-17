@@ -12,6 +12,12 @@
   --color-saffron-100: #ffedd5;
   --color-saffron-500: #f97316;
   --color-leaf: #17804a;
+  --color-warn-100: #fef3c7;
+  --color-warn-700: #92400e;
+  --color-danger-100: #fee2e2;
+  --color-danger-700: #b91c1c;
+  --color-info-100: #dbeafe;
+  --color-info-700: #1d4ed8;
   --color-ink: #1c2420;
   --color-paper: #fbf8f2;
   --radius-card: 1.5rem;
@@ -19,3 +25,37 @@
 }
 
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  70%  { transform: scale(1.06); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* har card halka sa upar aata hai, ek ke baad ek */
+.rounded-card { animation: fade-up 0.45s ease-out backwards; }
+ul > .rounded-card:nth-child(2) { animation-delay: 0.06s; }
+ul > .rounded-card:nth-child(3) { animation-delay: 0.12s; }
+ul > .rounded-card:nth-child(4) { animation-delay: 0.18s; }
+ul > .rounded-card:nth-child(5) { animation-delay: 0.24s; }
+ul > .rounded-card:nth-child(n+6) { animation-delay: 0.3s; }
+.animate-pop { animation: pop 0.35s ease-out backwards; }
+
+/* buttons dabne ka ehsaas */
+button, a { transition: transform 0.12s, background-color 0.2s, box-shadow 0.2s; }
+button:not(:disabled):active, a:active { transform: scale(0.97); }
+button.bg-leaf, a.bg-leaf { box-shadow: 0 6px 16px -6px rgb(19 106 62 / 0.55); }
+button.bg-leaf:hover:not(:disabled), a.bg-leaf:hover { background-color: var(--color-brand-700); }
+
+/* keyboard / accessibility */
+:focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; }
+
+body { background-image: radial-gradient(circle at top, var(--color-brand-50), transparent 45%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
