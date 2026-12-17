@@ -1,75 +1,29 @@
-# React + TypeScript + Vite
+# RozgaarX
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Discover. Develop. Get Hired. A Hindi/English, skill-first career platform for India's
+rural and semi-urban workforce (blue/green-collar roles). ENIGMA 2.0, problem EN2-51.
 
-Currently, two official plugins are available:
+## Stack
+Vite + React 19 + TypeScript, Tailwind CSS v4, react-router, Supabase (Auth + Postgres + RLS).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Run locally
+```bash
+npm install
+cp .env.example .env.local   # fill in the Supabase URL and anon key
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Database
+Run `supabase/schema.sql` in the Supabase SQL editor. Assessment questions are
+seeded separately.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Status
+- [x] Hindi/English UI, email login
+- [x] Candidate profile
+- [x] Role assessments (solar, EV, electrical, waste) with server-side scoring
+- [ ] Skill-gap analysis, career recommendations
+- [ ] Job matching, employer/admin review
+- [ ] Assisted Registration Mode (consent + audit log)
+- [ ] Learning roadmap, Skill Passport
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Assessments are short quizzes, not certificates. Sample data is for demo only.
