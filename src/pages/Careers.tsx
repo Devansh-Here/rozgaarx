@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, CircleDashed, CircleHelp, XCircle, ShieldAlert } from 'lucide-react'
+import { CheckCircle2, CircleDashed, CircleHelp, XCircle, ShieldAlert, ChevronRight } from 'lucide-react'
 import { useLang } from '../i18n'
 import { supabase } from '../lib/supabase'
 import { loadGapData, type Status } from '../lib/skillGap'
@@ -75,21 +75,40 @@ export default function Careers() {
               </p>
             </div>
             <div className="shrink-0 text-center">
-              <div className="text-3xl font-bold text-brand-600">{r.fit}%</div>
-              <div className="text-xs text-ink/50">{t('मेल', 'fit')}</div>
+              {r.confidence > 0 ? (
+                <>
+                  <div className="text-3xl font-bold text-brand-600">{r.fit}%</div>
+                  <div className="text-xs text-ink/50">{t('मेल', 'fit')}</div>
+                </>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full bg-ink/10 px-2.5 py-1 text-xs font-semibold text-ink/70">
+                  <CircleHelp className="size-4" aria-hidden />
+                  {t('अभी जांच नहीं', 'Not assessed')}
+                </span>
+              )}
             </div>
           </div>
 
-          <div className="mt-3 h-2 rounded-full bg-ink/10" aria-hidden>
-            <div className="h-2 rounded-full bg-brand-500" style={{ width: `${r.fit}%` }} />
-          </div>
-
-          <p className="mt-2 text-xs text-ink/50">
-            {t(
-              `यह सुझाव ${r.confidence}% स्किल जांच पर आधारित है।`,
-              `Based on ${r.confidence}% of this role's skills assessed.`,
-            )}
-          </p>
+          {r.confidence > 0 ? (
+            <>
+              <div className="mt-3 h-2 rounded-full bg-ink/10" aria-hidden>
+                <div className="h-2 rounded-full bg-brand-500" style={{ width: `${r.fit}%` }} />
+              </div>
+              <p className="mt-2 text-xs text-ink/50">
+                {t(
+                  `यह सुझाव ${r.confidence}% स्किल जांच पर आधारित है।`,
+                  `Based on ${r.confidence}% of this role's skills assessed.`,
+                )}
+              </p>
+            </>
+          ) : (
+            <Link
+              to="/assessment"
+              className="mt-3 inline-flex min-h-12 items-center rounded-2xl bg-brand-600 px-6 font-bold text-white"
+            >
+              {t('इस काम का टेस्ट दें', 'Take the test for this role')}
+            </Link>
+          )}
 
           {r.interestMatch && (
             <p className="mt-2 text-sm font-semibold text-brand-700">
@@ -140,6 +159,14 @@ export default function Careers() {
               {r.strengths.map((s) => (lang === 'hi' ? s.skill_hi : s.skill_en)).join(', ')}
             </p>
           )}
+
+          <Link
+            to={`/careers/${r.role.role}`}
+            className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-2xl border border-brand-600 px-5 font-bold text-brand-700"
+          >
+            {t('पूरा विवरण देखें', 'See full details')}
+            <ChevronRight className="size-5" aria-hidden />
+          </Link>
         </article>
       ))}
     </div>

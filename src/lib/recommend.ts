@@ -1,4 +1,4 @@
-import { computeGap, type GapRow, type Req, type Result } from "./skillGap";
+﻿import { computeGap, type GapRow, type Req, type Result } from "./skillGap";
 
 export interface RoleInfo {
   role: string; sector: "green" | "blue";
@@ -17,18 +17,12 @@ export interface Recommendation {
   interestMatch: boolean;
 }
 
-// Profile.tsx dekhne ke baad interest values ke hisaab se isse theek karunga
-const KEYWORDS: Record<string, string[]> = {
-  solar: ["solar", "सोलर", "renewable", "energy"],
-  ev: ["ev", "electric vehicle", "इलेक्ट्रिक वाहन"],
-  electrical: ["electric", "इलेक्ट्रि", "wiring"],
-  waste: ["waste", "recycl", "कचरा", "वेस्ट"],
-};
-
+// Profile.tsx ke interest dropdown ki values (solar, ev, electrical, waste)
+// job_roles.role ke same hain, isliye exact match kaafi hai.
 export function recommend(
   roles: RoleInfo[], reqs: Req[], results: Result[], interest: string,
 ): Recommendation[] {
-  const text = interest.toLowerCase();
+  const chosen = interest.trim().toLowerCase();
 
   return roles
     .map((role) => {
@@ -44,7 +38,7 @@ export function recommend(
         strengths: rows.filter((r) => r.status === "demonstrated"),
         gaps: rows.filter((r) => r.status !== "demonstrated"),
         mandatoryIssues: rows.filter((r) => r.mandatory && r.status !== "demonstrated"),
-        interestMatch: (KEYWORDS[role.role] ?? []).some((k) => text.includes(k)),
+        interestMatch: chosen === role.role,
       };
     })
     .sort((a, b) => b.fit + (b.interestMatch ? 10 : 0) - (a.fit + (a.interestMatch ? 10 : 0)))

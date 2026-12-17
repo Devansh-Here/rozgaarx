@@ -1,6 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useLang } from '../i18n'
+
+import { useSearchParams } from 'react-router-dom'
 
 type Question = {
   id: number; skill_hi: string; skill_en: string
@@ -26,6 +29,12 @@ export default function Assessment() {
   const [results, setResults] = useState<Result[] | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+    const [params] = useSearchParams()
+  useEffect(() => {
+    const r = params.get('role')
+    if (r && roles.some((x) => x[0] === r)) start(r)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   async function start(next: string) {
     setBusy(true); setFailed(false)
@@ -81,7 +90,14 @@ export default function Assessment() {
         </ul>
         <p>{t('यह छोटा टेस्ट है, सर्टिफ़िकेट नहीं। काम का हुनर प्रैक्टिकल से जाँचा जाता है।',
               'This is a short test, not a certificate. Work skill is checked through practical work.')}</p>
-        <button onClick={() => setRole('')} className={primary}>{t('दूसरा टेस्ट', 'Another test')}</button>
+                <div className="flex flex-col gap-3 sm:flex-row">
+          <Link to="/careers" className={`${primary} inline-flex items-center justify-center`}>
+            {t('करियर सुझाव देखें', 'See career suggestions')}
+          </Link>
+          <button onClick={() => setRole('')} className="min-h-12 px-4 underline">
+            {t('दूसरा टेस्ट', 'Another test')}
+          </button>
+        </div>
       </div>
     )
   }

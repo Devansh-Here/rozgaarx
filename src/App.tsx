@@ -13,6 +13,7 @@ import Auth from './pages/Auth'
 import Profile from './pages/Profile'
 import Assessment from './pages/Assessment'
 import Careers from './pages/Careers'
+import RoleDetail from './pages/RoleDetail'
 
 function Shell() {
   const { t } = useLang()
@@ -54,6 +55,7 @@ function Shell() {
           <Route path="/profile" element={guard(<Profile key={session?.user.id} />)} />
           <Route path="/assessment" element={guard(<Assessment key={session?.user.id} />)} />
           <Route path="/careers" element={guard(<Careers key={session?.user.id} />)} />
+          <Route path="/careers/:role" element={guard(<RoleDetail key={session?.user.id} />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
