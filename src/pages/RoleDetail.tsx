@@ -8,6 +8,7 @@ import { recommend, type Recommendation, type RoleInfo } from '../lib/recommend'
 import SkillStatusBadge from '../components/SkillStatusBadge'
 import SafetyNotice from '../components/SafetyNotice'
 import Roadmap from '../components/Roadmap'
+import AiExplain from '../components/AiExplain'
 
 type Loaded = {
   role: RoleInfo | null
@@ -172,6 +173,7 @@ export default function RoleDetail() {
           </ul>
         </section>
       )}
+      <AiExplain />
 
       <Roadmap roleId={roleId} gaps={rows.filter((r) => r.status !== 'demonstrated')} />
 
