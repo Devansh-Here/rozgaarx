@@ -19,6 +19,7 @@ import Passport from './pages/Passport'
 import AssistedRegister from './pages/AssistedRegister'
 import RoleDetail from './pages/RoleDetail'
 import { BadgeCheck, Briefcase, ClipboardCheck, Compass, LogOut, UserRound } from 'lucide-react'
+import Employer from './pages/Employer'
 
 const navCls = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition ${
@@ -73,6 +74,7 @@ function Shell() {
           <Route path="/jobs" element={guard(<Jobs key={session?.user.id} />)} />
           <Route path="/assisted" element={guard(<AssistedRegister key={session?.user.id} />)} />
           <Route path="/admin" element={guard(<Admin key={session?.user.id} />)} />
+          <Route path="/employer" element={guard(<Employer key={session?.user.id} />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

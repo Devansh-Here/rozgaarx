@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Check, Clock, X } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useLang } from '../i18n'
+import EmployerReview from '../components/EmployerReview'
 
 type Status = 'pending' | 'approved' | 'rejected'
 type Row = {
@@ -82,6 +83,7 @@ export default function Admin() {
         {t('मंज़ूर की गई नौकरी ही उम्मीदवारों को दिखती है। रद्द करने पर वह तुरंत हट जाती है।',
            'Only approved vacancies are shown to candidates. Rejecting removes a vacancy immediately.')}
       </p>
+      <EmployerReview />
       {failed && <p role="alert">{t('बदलाव नहीं हो पाया।', 'The change did not save.')}</p>}
 
       <ul className="space-y-4">

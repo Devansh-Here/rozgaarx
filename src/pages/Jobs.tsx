@@ -9,7 +9,49 @@ import { matchVacancies, type Match, type Profile, type Vacancy } from '../lib/m
 
 type State = 'loading' | 'error' | 'noprofile' | 'ok'
 
-function Card({ m }: { m: Match }) {
+function ApplyBox({ vacancyId, sample, applied }: { vacancyId: string; sample: boolean; applied: boolean }) {
+  const { t } = useLang()
+  const [st, setSt] = useState<'idle' | 'confirm' | 'busy' | 'done' | 'error'>(applied ? 'done' : 'idle')
+
+  async function apply() {
+    setSt('busy')
+    const { error } = await supabase.from('applications').insert({ vacancy_id: vacancyId })
+    setSt(!error || error.code === '23505' ? 'done' : 'error')
+  }
+
+  if (st === 'done')
+    return (
+      <p role="status" className="flex items-center gap-2 font-semibold text-brand-700">
+        <Check size={18} aria-hidden />{t('आपने आवेदन कर दिया है', 'You have applied')}
+      </p>
+    )
+  if (st === 'confirm' || st === 'busy' || st === 'error')
+    return (
+      <div className="space-y-2 rounded-md border border-ink/30 p-3">
+        <p className="text-sm">
+          {sample
+            ? t('यह सैंपल नौकरी है। आवेदन सिर्फ़ डेमो में दर्ज होगा, किसी असली नियोक्ता को नहीं जाएगा।',
+                'This is a sample vacancy. The application is recorded for the demo only; no real employer is notified.')
+            : t('आवेदन करने पर आपकी जानकारी इस नियोक्ता को दिखेगी। आवेदन मुफ़्त है।',
+                'Applying lets this employer see your details. Applying is free.')}
+        </p>
+        {st === 'error' && <p role="alert" className="text-sm text-red-700">{t('नहीं हो पाया। फिर कोशिश करें।', 'That did not work. Try again.')}</p>}
+        <div className="flex gap-3">
+          <button onClick={apply} disabled={st === 'busy'} className="min-h-12 rounded-md bg-leaf px-6 font-semibold text-white disabled:opacity-50">
+            {st === 'busy' ? t('रुकिए...', 'Please wait...') : t('हाँ, आवेदन करें', 'Yes, apply')}
+          </button>
+          <button onClick={() => setSt('idle')} disabled={st === 'busy'} className="min-h-12 px-4 underline">{t('रद्द करें', 'Cancel')}</button>
+        </div>
+      </div>
+    )
+  return (
+    <button onClick={() => setSt('confirm')} className="min-h-12 w-full rounded-md bg-leaf px-6 font-semibold text-white">
+      {t('आवेदन करें (मुफ़्त)', 'Apply (free)')}
+    </button>
+  )
+}
+
+function Card({ m, applied }: { m: Match; applied: boolean }) {
   const { t } = useLang()
   const v = m.vacancy
   return (
@@ -56,7 +98,8 @@ function Card({ m }: { m: Match }) {
              'This is safety-critical work. An online test is not a substitute for practical training.')}
         </p>
       )}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            {m.eligible && <ApplyBox vacancyId={v.id} sample={v.is_sample} applied={applied} />}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
         <ReportListing vacancyId={v.id} />
         <Link to={`/careers/${v.role}`} className="inline-flex min-h-12 items-center underline">
           {t('स्किल गैप देखें', 'See skill gap')}
@@ -70,6 +113,7 @@ export default function Jobs() {
   const { t } = useLang()
   const [state, setState] = useState<State>('loading')
   const [matches, setMatches] = useState<Match[]>([])
+  const [applied, setApplied] = useState<Set<string>>(new Set())
 
   useEffect(() => {
     ;(async () => {
@@ -79,11 +123,13 @@ export default function Jobs() {
         if (pe) throw pe
         if (!p) return setState('noprofile')
 
-        const [gap, vac] = await Promise.all([
+        const [gap, vac, apps] = await Promise.all([
           loadGapData(),
           supabase.from('vacancies').select('*, employers(name)'),
+          supabase.from('applications').select('vacancy_id'),
         ])
-        if (vac.error) throw vac.error
+        if (vac.error || apps.error) throw vac.error ?? apps.error
+        setApplied(new Set((apps.data ?? []).map((a) => a.vacancy_id as string)))
 
         const safety = new Set<string>(
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -124,12 +170,12 @@ export default function Jobs() {
       {eligible.length === 0 && (
         <p>{t('अभी कोई नौकरी नहीं मिली।', 'No matching vacancies right now.')}</p>
       )}
-      <ul className="space-y-4">{eligible.map((m) => <Card key={m.vacancy.id} m={m} />)}</ul>
+      <ul className="space-y-4">{eligible.map((m) => <Card key={m.vacancy.id} m={m} applied={applied.has(m.vacancy.id)} />)}</ul>
 
       {blocked.length > 0 && (
         <>
           <h2 className="text-xl font-bold">{t('अभी पात्र नहीं', 'Not eligible yet')}</h2>
-          <ul className="space-y-4">{blocked.map((m) => <Card key={m.vacancy.id} m={m} />)}</ul>
+          <ul className="space-y-4">{blocked.map((m) => <Card key={m.vacancy.id} m={m} applied={false} />)}</ul>
         </>
       )}
     </div>

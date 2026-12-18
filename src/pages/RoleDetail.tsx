@@ -7,6 +7,7 @@ import { computeGap, loadGapData, type GapRow, type Result } from '../lib/skillG
 import { recommend, type Recommendation, type RoleInfo } from '../lib/recommend'
 import SkillStatusBadge from '../components/SkillStatusBadge'
 import SafetyNotice from '../components/SafetyNotice'
+import Roadmap from '../components/Roadmap'
 
 type Loaded = {
   role: RoleInfo | null
@@ -171,6 +172,8 @@ export default function RoleDetail() {
           </ul>
         </section>
       )}
+
+      <Roadmap roleId={roleId} gaps={rows.filter((r) => r.status !== 'demonstrated')} />
 
       <p className="text-sm text-ink/60">
         {t(
