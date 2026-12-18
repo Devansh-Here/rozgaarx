@@ -25,7 +25,14 @@ export function LangProvider({ children }: { children: ReactNode }) {
     lang,
     code: i18n.language,
     toggle: () => void setLanguage(lang === 'hi' ? 'en' : 'hi'),
-    t: (hi, en) => (lang === 'hi' ? hi : en),
+    t: (hi, en) => {
+      if (i18n.language === 'hi') return hi
+      if (i18n.language === 'en') return en
+      // baaki bhashayein: English string = key, "tx" object mein dhoondo
+      const bundle = i18n.getResourceBundle(i18n.language, 'translation') as
+        { tx?: Record<string, string> } | undefined
+      return bundle?.tx?.[en] || en   // na mile to English
+    },
   }
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>

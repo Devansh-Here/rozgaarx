@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useLang } from '../i18n'
+import VoiceBar from '../components/VoiceBar'
 
 
 
@@ -21,7 +22,7 @@ const big = 'min-h-14 w-full rounded-lg border border-ink/30 bg-white px-4 text-
 const primary = 'min-h-12 rounded-md bg-leaf px-8 font-semibold text-white disabled:opacity-50'
 
 export default function Assessment() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [role, setRole] = useState('')
   const [questions, setQuestions] = useState<Question[]>([])
   const [answers, setAnswers] = useState<Record<number, number>>({})
@@ -68,8 +69,8 @@ export default function Assessment() {
     return (
       <div className="space-y-3">
         <h1 className="text-2xl font-bold">{t('किस काम का टेस्ट देंगे?', 'Which work do you want to test?')}</h1>
-        {roles.map(([id, hi, en]) => (
-          <button key={id} onClick={() => start(id)} disabled={busy} className={big}>{t(hi, en)}</button>
+        {roles.map(([id, hi, en], i) => (
+          <button key={id} onClick={() => start(id)} disabled={busy} className={big}>{i + 1}. {t(hi, en)}</button>
         ))}
         {error}
       </div>
@@ -121,6 +122,10 @@ export default function Assessment() {
           {t(hi, en)}
         </button>
       ))}
+      <VoiceBar key={q.id} lang={lang}
+      prompt={t(q.prompt_hi, q.prompt_en)}
+      options={q.options.map(([hi, en]) => t(hi, en))}
+      onPick={(i) => setAnswers((a) => ({ ...a, [q.id]: i }))} />
       {error}
       <div className="flex justify-between">
         <button onClick={() => (index ? setIndex(index - 1) : setRole(''))} className="min-h-12 px-4 underline">

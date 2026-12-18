@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase'
 import { useLang } from '../i18n'
+import VoiceFill, { type Parsed } from '../components/VoiceFill'
 
 const empty = { name: '', district: '', education: '', experience: '', interest: '', availability: '' }
 type Field = keyof typeof empty
@@ -50,6 +51,7 @@ export default function Profile() {
   const [step, setStep] = useState(0)
   const [load, setLoad] = useState<'loading' | 'ready' | 'error'>('loading')
   const [save, setSave] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
+  const [ai, setAi] = useState<Field[]>([])
 
   useEffect(() => {
     supabase
@@ -69,6 +71,14 @@ export default function Profile() {
 
   const set = (key: Field, value: string) => {
     setData((d) => ({ ...d, [key]: value }))
+    setAi((a) => a.filter((k) => k !== key))
+    setSave('idle')
+  }
+
+  function applyAi(p: Parsed) {
+    const found = (Object.keys(p) as (keyof Parsed)[]).filter((k) => p[k])
+    setData((d) => ({ ...d, ...Object.fromEntries(found.map((k) => [k, p[k] as string])) }))
+    setAi(found)
     setSave('idle')
   }
 
@@ -112,6 +122,11 @@ export default function Profile() {
                 <dt className="text-sm">{t(...labels[key])}</dt>
                 <dd className="text-lg font-semibold">
                   {match ? t(match[1], match[2]) : data[key] || '-'}
+                  {ai.includes(key) && (
+                    <span className="ml-2 text-xs font-normal text-ink/60">
+                      {t('AI ने भरा, जाँचें', 'Filled by AI, please check')}
+                    </span>
+                  )}
                 </dd>
               </div>
             )
@@ -134,40 +149,54 @@ export default function Profile() {
   }
 
   return (
-    <form onSubmit={next} className="space-y-4">
-      <p>{t('कदम', 'Step')} {step + 1} / {steps.length}</p>
+    <div className="space-y-6">
+      {step === 0 && (
+        <>
+          <VoiceFill onResult={applyAi} />
+          <p className="text-center font-semibold text-ink/70">{t('या हाथ से भरें', 'Or fill manually')}</p>
+        </>
+      )}
 
-      {steps[step].map((key) => (
-        <label key={key} className="block font-semibold">
-          {t(...labels[key])}
-          {options[key] ? (
-            <select required value={data[key]} onChange={(e) => set(key, e.target.value)} className={input}>
-              <option value="">{t('चुनें', 'Choose')}</option>
-              {options[key].map(([value, hi, en]) => (
-                <option key={value} value={value}>{t(hi, en)}</option>
-              ))}
-            </select>
-          ) : (
-            <input
-              required={key !== 'experience'}
-              pattern={key !== 'experience' ? '.*\\S.*' : undefined}
-              maxLength={80}
-              value={data[key]}
-              onChange={(e) => set(key, e.target.value)}
-              className={input}
-            />
-          )}
-        </label>
-      ))}
+      <form onSubmit={next} className="space-y-4">
+        <p>{t('कदम', 'Step')} {step + 1} / {steps.length}</p>
 
-      <div className="flex justify-between">
-        {step > 0 ? (
-          <button type="button" onClick={() => setStep(step - 1)} className="min-h-12 px-4 underline">
-            {t('पीछे', 'Back')}
-          </button>
-        ) : <span />}
-        <button className={primary}>{t('आगे', 'Next')}</button>
-      </div>
-    </form>
+        {steps[step].map((key) => (
+          <label key={key} className="block font-semibold">
+            {t(...labels[key])}
+            {ai.includes(key) && (
+              <span className="ml-2 text-xs font-normal text-leaf">
+                {t('AI ने भरा, जाँचें', 'Filled by AI, please check')}
+              </span>
+            )}
+            {options[key] ? (
+              <select required value={data[key]} onChange={(e) => set(key, e.target.value)} className={input}>
+                <option value="">{t('चुनें', 'Choose')}</option>
+                {options[key].map(([value, hi, en]) => (
+                  <option key={value} value={value}>{t(hi, en)}</option>
+                ))}
+              </select>
+            ) : (
+              <input
+                required={key !== 'experience'}
+                pattern={key !== 'experience' ? '.*\\S.*' : undefined}
+                maxLength={80}
+                value={data[key]}
+                onChange={(e) => set(key, e.target.value)}
+                className={input}
+              />
+            )}
+          </label>
+        ))}
+
+        <div className="flex justify-between">
+          {step > 0 ? (
+            <button type="button" onClick={() => setStep(step - 1)} className="min-h-12 px-4 underline">
+              {t('पीछे', 'Back')}
+            </button>
+          ) : <span />}
+          <button className={primary}>{t('आगे', 'Next')}</button>
+        </div>
+      </form>
+    </div>
   )
 }
