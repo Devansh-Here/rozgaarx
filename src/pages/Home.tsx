@@ -27,12 +27,10 @@ export default function Home() {
         <Users className="shrink-0 text-leaf" aria-hidden />
         <div>
           <h2 className="font-semibold">{t('मदद लेकर रजिस्टर करें', 'Get help registering')}</h2>
-          <p>
-            {t(
-              'CSC या NGO सहायक के ज़रिए रजिस्ट्रेशन अभी तैयार हो रहा है।',
-              'Registration through a CSC or NGO helper is being built.',
-            )}
-          </p>
+          <p>{t('CSC या NGO सहायक के साथ रजिस्टर करें।', 'Register with a CSC or NGO helper.')}</p>
+          <Link to="/assisted" className="mt-2 inline-flex min-h-12 items-center font-semibold text-leaf underline">
+            {t('सहायक के रूप में शुरू करें', 'Start as a helper')}
+          </Link>
         </div>
       </section>
     </div>

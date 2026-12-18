@@ -3,7 +3,7 @@ import { BrowserRouter, Link, NavLink, Navigate, Route, Routes } from 'react-rou
 import type { Session } from '@supabase/supabase-js'
 import { LangProvider, useLang } from './i18n'
 import { supabase } from './lib/supabase'
-import { isOnboarded } from './lib/onboarding'
+import { getMode, isOnboarded } from './lib/onboarding'
 import LanguageSwitcher from './components/LanguageSwitcher'
 import Welcome from './pages/onboarding/Welcome'
 import LanguageSelect from './pages/onboarding/LanguageSelect'
@@ -15,8 +15,10 @@ import Assessment from './pages/Assessment'
 import Careers from './pages/Careers'
 import Jobs from './pages/Jobs'
 import Admin from './pages/Admin'
+import Passport from './pages/Passport'
+import AssistedRegister from './pages/AssistedRegister'
 import RoleDetail from './pages/RoleDetail'
-import { Briefcase, ClipboardCheck, Compass, LogOut, UserRound } from 'lucide-react'
+import { BadgeCheck, Briefcase, ClipboardCheck, Compass, LogOut, UserRound } from 'lucide-react'
 
 const navCls = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition ${
@@ -48,6 +50,7 @@ function Shell() {
             <NavLink to="/profile" className={navCls}><UserRound size={18} aria-hidden />{t('प्रोफ़ाइल', 'Profile')}</NavLink>
             <NavLink to="/assessment" className={navCls}><ClipboardCheck size={18} aria-hidden />{t('टेस्ट', 'Test')}</NavLink>
             <NavLink to="/careers" className={navCls}><Compass size={18} aria-hidden />{t('करियर', 'Careers')}</NavLink>
+            <NavLink to="/passport" className={navCls}><BadgeCheck size={18} aria-hidden />{t('पासपोर्ट', 'Passport')}</NavLink>
             <NavLink to="/jobs" className={navCls}><Briefcase size={18} aria-hidden />{t('नौकरियाँ', 'Jobs')}</NavLink>
             <button onClick={() => supabase.auth.signOut()}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-white hover:bg-white/15">
@@ -60,13 +63,15 @@ function Shell() {
         <Routes>
           <Route path="/" element={isOnboarded() ? <Home /> : <Navigate to="/welcome" replace />} />
           <Route path="/login" element={
-            session === undefined ? loading : session ? <Navigate to="/profile" replace /> : <Auth />
+            session === undefined ? loading : session ? <Navigate to={getMode() === 'assisted' ? '/assisted' : '/profile'} replace /> : <Auth />
           } />
           <Route path="/profile" element={guard(<Profile key={session?.user.id} />)} />
           <Route path="/assessment" element={guard(<Assessment key={session?.user.id} />)} />
           <Route path="/careers" element={guard(<Careers key={session?.user.id} />)} />
           <Route path="/careers/:role" element={guard(<RoleDetail key={session?.user.id} />)} />
+          <Route path="/passport" element={guard(<Passport key={session?.user.id} />)} />
           <Route path="/jobs" element={guard(<Jobs key={session?.user.id} />)} />
+          <Route path="/assisted" element={guard(<AssistedRegister key={session?.user.id} />)} />
           <Route path="/admin" element={guard(<Admin key={session?.user.id} />)} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

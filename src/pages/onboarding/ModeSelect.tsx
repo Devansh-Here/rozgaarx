@@ -15,7 +15,7 @@ export default function ModeSelect() {
 
   const cards = [
     { m: "self" as const, icon: UserRound, title: "modeSelf", desc: "modeSelfD", soon: false },
-    { m: "assisted" as const, icon: HandHelping, title: "modeHelp", desc: "modeHelpD", soon: true },
+    { m: "assisted" as const, icon: HandHelping, title: "modeHelp", desc: "modeHelpD", soon: false },
   ];
 
   return (
