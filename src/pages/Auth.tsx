@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase'
 import { useLang } from '../i18n'
 import { getMode } from '../lib/onboarding'
 import { hasRole, homePath, resolveRole, setActiveRole, type Role } from '../lib/role'
-import { LogoMark } from '../components/logo'
+import { LogoMark } from '../components/Logo'
 
 const TABS: { role: Role; hi: string; en: string; icon: typeof UserRound; hiHint: string; enHint: string }[] = [
   { role: 'candidate', hi: 'उम्मीदवार', en: 'Candidate', icon: UserRound,
