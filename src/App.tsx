@@ -23,12 +23,32 @@ import Employer from './pages/Employer'
 import Logo from './components/Logo'
 import {
   BadgeCheck, Briefcase, Building2, ClipboardCheck, Compass,
-  HandHelping, LogOut, ShieldCheck, UserRound,
+  HandHelping, LogOut, ShieldCheck, UserRound, type LucideIcon,
 } from 'lucide-react'
+
+type Tab = { to: string; Icon: LucideIcon; hi: string; en: string }
+
+const tabsFor: Record<Role, Tab[]> = {
+  candidate: [
+    { to: '/profile', Icon: UserRound, hi: 'प्रोफ़ाइल', en: 'Profile' },
+    { to: '/assessment', Icon: ClipboardCheck, hi: 'टेस्ट', en: 'Test' },
+    { to: '/careers', Icon: Compass, hi: 'करियर', en: 'Careers' },
+    { to: '/passport', Icon: BadgeCheck, hi: 'पासपोर्ट', en: 'Passport' },
+    { to: '/jobs', Icon: Briefcase, hi: 'नौकरियाँ', en: 'Jobs' },
+  ],
+  operator: [{ to: '/assisted', Icon: HandHelping, hi: 'सहायता पंजीकरण', en: 'Assisted' }],
+  employer: [{ to: '/employer', Icon: Building2, hi: 'नियोक्ता', en: 'Employer' }],
+  admin: [{ to: '/admin', Icon: ShieldCheck, hi: 'एडमिन', en: 'Admin' }],
+}
 
 const navCls = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition ${
     isActive ? 'bg-white text-brand-700' : 'text-white hover:bg-white/15'
+  }`
+
+const barCls = ({ isActive }: { isActive: boolean }) =>
+  `flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[11px] font-semibold transition ${
+    isActive ? 'bg-brand-50 text-brand-700' : 'text-ink/60'
   }`
 
 function Shell() {
@@ -66,41 +86,44 @@ function Shell() {
     supabase.auth.signOut()
   }
 
+  const tabs = session && role ? tabsFor[role] : []
+  const showBar = tabs.length > 1
+
   return (
     <>
       <header className="bg-linear-to-r from-brand-700 to-brand-600 text-white shadow-md">
         <div className="mx-auto flex max-w-xl items-center gap-2 px-4 py-3">
           <Link to="/" className="mr-auto" aria-label="RozgaarX"><Logo /></Link>
           <LanguageSwitcher />
+          {session && (
+            <button
+              onClick={logout}
+              aria-label={t('लॉगआउट', 'Log out')}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-white/15 md:hidden"
+            >
+              <LogOut size={20} aria-hidden />
+            </button>
+          )}
         </div>
-        {session && role && (
-          <nav className="mx-auto flex max-w-xl flex-wrap gap-2 px-4 pb-3">
-            {role === 'candidate' && (
-              <>
-                <NavLink to="/profile" className={navCls}><UserRound size={18} aria-hidden />{t('प्रोफ़ाइल', 'Profile')}</NavLink>
-                <NavLink to="/assessment" className={navCls}><ClipboardCheck size={18} aria-hidden />{t('टेस्ट', 'Test')}</NavLink>
-                <NavLink to="/careers" className={navCls}><Compass size={18} aria-hidden />{t('करियर', 'Careers')}</NavLink>
-                <NavLink to="/passport" className={navCls}><BadgeCheck size={18} aria-hidden />{t('पासपोर्ट', 'Passport')}</NavLink>
-                <NavLink to="/jobs" className={navCls}><Briefcase size={18} aria-hidden />{t('नौकरियाँ', 'Jobs')}</NavLink>
-              </>
-            )}
-            {role === 'operator' && (
-              <NavLink to="/assisted" className={navCls}><HandHelping size={18} aria-hidden />{t('सहायता पंजीकरण', 'Assisted')}</NavLink>
-            )}
-            {role === 'employer' && (
-              <NavLink to="/employer" className={navCls}><Building2 size={18} aria-hidden />{t('नियोक्ता', 'Employer')}</NavLink>
-            )}
-            {role === 'admin' && (
-              <NavLink to="/admin" className={navCls}><ShieldCheck size={18} aria-hidden />{t('एडमिन', 'Admin')}</NavLink>
-            )}
-            <button onClick={logout}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-white hover:bg-white/15">
+
+        {tabs.length > 0 && (
+          <nav className="mx-auto hidden max-w-xl flex-wrap gap-2 px-4 pb-3 md:flex">
+            {tabs.map(({ to, Icon, hi, en }) => (
+              <NavLink key={to} to={to} className={navCls}>
+                <Icon size={18} aria-hidden />{t(hi, en)}
+              </NavLink>
+            ))}
+            <button
+              onClick={logout}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-white hover:bg-white/15"
+            >
               <LogOut size={18} aria-hidden />{t('लॉगआउट', 'Log out')}
             </button>
           </nav>
         )}
       </header>
-      <main className="mx-auto max-w-xl px-4 py-6">
+
+      <main className={`mx-auto max-w-xl px-4 pt-6 ${showBar ? 'pb-28 md:pb-6' : 'pb-6'}`}>
         <Routes>
           <Route path="/" element={isOnboarded() ? <Home /> : <Navigate to="/welcome" replace />} />
           <Route path="/login" element={session === undefined ? loading : <Auth />} />
@@ -116,6 +139,26 @@ function Shell() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+
+      {showBar && (
+        <nav
+          aria-label="RozgaarX"
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+        >
+          <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-1 rounded-full border border-ink/10 bg-white/95 p-1.5 shadow-xl backdrop-blur">
+            {tabs.map(({ to, Icon, hi, en }) => (
+              <NavLink key={to} to={to} className={barCls}>
+                {({ isActive }) => (
+                  <>
+                    <Icon size={22} strokeWidth={isActive ? 2.5 : 2} aria-hidden />
+                    <span className="w-full truncate text-center">{t(hi, en)}</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
+      )}
     </>
   )
 }

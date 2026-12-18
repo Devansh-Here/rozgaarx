@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
     if (!auth.user) return reply({ error: 'login' }, 401)
 
     const body = await req.json()
-    const code = body?.code
+    const code = body?.codegit oush
     const text = typeof body?.text === 'string' ? body.text.replace(/[<>]/g, ' ').trim() : ''
     if (!CODES.includes(code) || text.length < 3 || text.length > 1500) return reply({ error: 'input' }, 400)
 
